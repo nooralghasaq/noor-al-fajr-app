@@ -1,0 +1,3039 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نور الفجر - نظام إدارة الحسابات</title>
+    <meta name="description" content="نظام إدارة الحسابات المتقدم لشركة نور الفجر - إدارة الإيرادات والمصروفات والعملاء والتقارير">
+    <meta name="keywords" content="محاسبة, إدارة مالية, نور الفجر, إيرادات, مصروفات, تقارير">
+    <meta name="author" content="Manus AI">
+    
+    <!-- External Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Embedded CSS Styles -->
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .banner-container {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+        }
+
+        .company-banner {
+            max-height: 80px;
+            width: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Navigation Styles */
+        .main-nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 0;
+        }
+
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+            padding: 0 1rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #4c63d2;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .section-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Card Styles */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Summary Cards */
+        .summary-card .card-body {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .amount {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .currency {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .revenue-card .amount {
+            color: #28a745;
+        }
+
+        .expense-card .amount {
+            color: #dc3545;
+        }
+
+        .balance-card .amount {
+            color: #007bff;
+        }
+
+        .net-card .amount {
+            color: #6f42c1;
+        }
+
+        /* Haj Ramadan Special Card */
+        .haj-ramadan-card .card-header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+
+        .haj-ramadan-card .amount {
+            color: #ff6b6b;
+        }
+
+        /* Form Styles */
+        .form-container {
+            margin-bottom: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #e2e6ea 0%, #b0bec5 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #c82333 0%, #d91a72 100%);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #17a2b8 0%, #6f42c1 100%);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: linear-gradient(135deg, #138496 0%, #5a32a3 100%);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: #333;
+        }
+
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #e0a800 0%, #e8590c 100%);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Special Haj Ramadan Button */
+        .btn-haj-ramadan {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+        }
+
+        .btn-haj-ramadan:hover {
+            background: linear-gradient(135deg, #ff5252 0%, #d63031 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        /* NEW: Direct Credit Button for Haj Ramadan */
+        .btn-direct-credit {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+        }
+
+        .btn-direct-credit:hover {
+            background: linear-gradient(135deg, #00a085 0%, #008f72 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.4);
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid #e1e5e9;
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        /* Transaction Type Badges */
+        .transaction-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .transaction-badge.credit {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .transaction-badge.debit {
+            background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+            color: white;
+        }
+
+        /* NEW: Source Badges */
+        .source-badge {
+            padding: 0.2rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-align: center;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        .source-badge.revenue {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .source-badge.direct-credit {
+            background: rgba(0, 184, 148, 0.1);
+            color: #00b894;
+            border: 1px solid rgba(0, 184, 148, 0.3);
+        }
+
+        .source-badge.direct-debit {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        /* Auto-save Indicator */
+        .auto-save-indicator {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(40, 167, 69, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            z-index: 1001;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .auto-save-indicator.show {
+            opacity: 1;
+        }
+
+        .auto-save-indicator.saving {
+            background: rgba(255, 193, 7, 0.9);
+            color: #333;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(40, 167, 69, 0.95);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1002;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            background: rgba(220, 53, 69, 0.95);
+        }
+
+        .toast.warning {
+            background: rgba(255, 193, 7, 0.95);
+            color: #333;
+        }
+
+        .toast.info {
+            background: rgba(23, 162, 184, 0.95);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-list {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-link {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .section-header h1 {
+                font-size: 2rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amount {
+                font-size: 2rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .header,
+            .nav-link,
+            .btn,
+            .form-container {
+                display: none !important;
+            }
+
+            .main-content {
+                padding: 0;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                margin-bottom: 1rem;
+            }
+
+            .card-header {
+                background: #f8f9fa !important;
+                color: #333 !important;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Additional Utility Classes */
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .text-left { text-align: left; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .p-1 { padding: 0.5rem; }
+        .p-2 { padding: 1rem; }
+        .p-3 { padding: 1.5rem; }
+        .d-none { display: none; }
+        .d-block { display: block; }
+        .d-flex { display: flex; }
+        .justify-center { justify-content: center; }
+        .align-center { align-items: center; }
+        .gap-1 { gap: 0.5rem; }
+        .gap-2 { gap: 1rem; }
+        .gap-3 { gap: 1.5rem; }
+    </style>
+</head>
+<body>
+    <!-- Auto-save Indicator -->
+    <div id="auto-save-indicator" class="auto-save-indicator">
+        <i class="fas fa-save"></i> تم الحفظ تلقائياً
+    </div>
+
+    <!-- Header with Company Banner -->
+    <header class="header">
+        <div class="banner-container">
+            <div style="background: linear-gradient(45deg, #1e3c72, #2a5298); padding: 20px; border-radius: 10px;">
+                <h1 style="color: white; font-size: 2.5rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                    <i class="fas fa-star" style="color: #ffd700;"></i>
+                    نور الفجر
+                    <i class="fas fa-star" style="color: #ffd700;"></i>
+                </h1>
+                <p style="color: #e8f4fd; margin: 10px 0 0 0; font-size: 1.2rem;">نظام إدارة الحسابات المتقدم</p>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li><a href="#dashboard" class="nav-link active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</a></li>
+                <li><a href="#daily-revenue" class="nav-link" data-section="daily-revenue"><i class="fas fa-plus-circle"></i> الإيرادات اليومية</a></li>
+                <li><a href="#daily-expenses" class="nav-link" data-section="daily-expenses"><i class="fas fa-minus-circle"></i> المصروفات اليومية</a></li>
+                <li><a href="#haj-ramadan" class="nav-link" data-section="haj-ramadan"><i class="fas fa-user-tie"></i> حساب الحاج رمضان</a></li>
+                <li><a href="#clients" class="nav-link" data-section="clients"><i class="fas fa-users"></i> إدارة العملاء</a></li>
+                <li><a href="#reports" class="nav-link" data-section="reports"><i class="fas fa-chart-line"></i> التقارير</a></li>
+                <li><a href="#settings" class="nav-link" data-section="settings"><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h1><i class="fas fa-tachometer-alt"></i> لوحة التحكم</h1>
+                <p>نظرة عامة على الوضع المالي للشركة</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- Daily Summary Cards -->
+                <div class="card summary-card revenue-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-arrow-up"></i> إجمالي الإيرادات اليوم</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount" id="daily-revenue-total">0.00</div>
+                        <div class="currency">درهم</div>
+                    </div>
+                </div>
+
+                <div class="card summary-card expense-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-arrow-down"></i> إجمالي المصروفات اليوم</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount" id="daily-expense-total">0.00</div>
+                        <div class="currency">درهم</div>
+                    </div>
+                </div>
+
+                <div class="card summary-card balance-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-balance-scale"></i> الرصيد الافتتاحي</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount" id="opening-balance">0.00</div>
+                        <div class="currency">درهم</div>
+                    </div>
+                </div>
+
+                <div class="card summary-card net-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calculator"></i> صافي اليوم</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount" id="daily-net">0.00</div>
+                        <div class="currency">درهم</div>
+                    </div>
+                </div>
+
+                <!-- Haj Ramadan Balance -->
+                <div class="card haj-ramadan-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user-tie"></i> رصيد الحاج رمضان</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount" id="haj-ramadan-balance">0.00</div>
+                        <div class="currency">درهم</div>
+                        <button class="btn btn-haj-ramadan btn-sm" onclick="showSection('haj-ramadan')">
+                            <i class="fas fa-eye"></i> عرض التفاصيل
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card quick-actions-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bolt"></i> إجراءات سريعة</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary" onclick="showSection('daily-revenue')">
+                            <i class="fas fa-plus"></i> إضافة إيراد
+                        </button>
+                        <button class="btn btn-danger" onclick="showSection('daily-expenses')">
+                            <i class="fas fa-minus"></i> إضافة مصروف
+                        </button>
+                        <button class="btn btn-haj-ramadan" onclick="showSection('haj-ramadan')">
+                            <i class="fas fa-user-tie"></i> حساب الحاج رمضان
+                        </button>
+                        <button class="btn btn-info" onclick="showSection('clients')">
+                            <i class="fas fa-user-plus"></i> إضافة عميل
+                        </button>
+                        <button class="btn btn-success" onclick="generateReport()">
+                            <i class="fas fa-file-alt"></i> تقرير سريع
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="card recent-transactions">
+                <div class="card-header">
+                    <h3><i class="fas fa-history"></i> آخر المعاملات</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table" id="recent-transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>النوع</th>
+                                    <th>الوصف</th>
+                                    <th>المبلغ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Recent transactions will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Revenue Section -->
+        <section id="daily-revenue" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-plus-circle"></i> الإيرادات اليومية</h1>
+                <p>إدارة وتسجيل الإيرادات اليومية</p>
+            </div>
+
+            <div class="form-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-edit"></i> إضافة إيراد جديد</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="revenue-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="revenue-date">التاريخ</label>
+                                <input type="date" id="revenue-date" name="revenue-date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="revenue-type">نوع الإيراد</label>
+                                <select id="revenue-type" name="revenue-type" required>
+                                    <option value="">اختر نوع الإيراد</option>
+                                    <option value="scrap-sales">مبيع سكراب</option>
+                                    <option value="haj-ramadan-transfer">تحويلات الحاج رمضان</option>
+                                    <option value="client-container-loading">تحميل حاويات الزباين</option>
+                                    <option value="client-transfer-models">نماذج تحويل الزباين</option>
+                                    <option value="miscellaneous">إيرادات متنوعة</option>
+                                    <option value="bank-withdrawal">سحب من البنك</option>
+                                    <option value="shobra-industrial-10">إيرادات شبرا صناعية 10</option>
+                                    <option value="custom">نوع جديد...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="custom-revenue-type-group" style="display: none;">
+                                <label for="custom-revenue-type">نوع الإيراد الجديد</label>
+                                <input type="text" id="custom-revenue-type" name="custom-revenue-type" placeholder="أدخل نوع الإيراد الجديد">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="revenue-amount">المبلغ</label>
+                                <input type="number" id="revenue-amount" name="revenue-amount" step="0.01" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="revenue-currency">العملة</label>
+                                <select id="revenue-currency" name="revenue-currency" required>
+                                    <option value="AED">درهم إماراتي (AED)</option>
+                                    <option value="EGP">جنيه مصري (EGP)</option>
+                                    <option value="USD">دولار أمريكي (USD)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="revenue-client-group" style="display: none;">
+                                <label for="revenue-client">العميل</label>
+                                <select id="revenue-client" name="revenue-client">
+                                    <option value="">اختر العميل</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="revenue-description">الوصف</label>
+                                <textarea id="revenue-description" name="revenue-description" rows="3" placeholder="وصف تفصيلي للإيراد"></textarea>
+                            </div>
+
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> حفظ الإيراد
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fas fa-undo"></i> إعادة تعيين
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue List -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-list"></i> قائمة الإيرادات اليومية</h3>
+                    <div class="card-actions">
+                        <button class="btn btn-info btn-sm" onclick="exportRevenueData()">
+                            <i class="fas fa-download"></i> تصدير
+                        </button>
+                        <button class="btn btn-success btn-sm" onclick="printRevenueData()">
+                            <i class="fas fa-print"></i> طباعة
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table" id="revenue-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>نوع الإيراد</th>
+                                    <th>المبلغ</th>
+                                    <th>العملة</th>
+                                    <th>الوصف</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Revenue data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Expenses Section -->
+        <section id="daily-expenses" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-minus-circle"></i> المصروفات اليومية</h1>
+                <p>إدارة وتسجيل المصروفات اليومية</p>
+            </div>
+
+            <div class="form-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-edit"></i> إضافة مصروف جديد</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="expense-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="expense-date">التاريخ</label>
+                                <input type="date" id="expense-date" name="expense-date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expense-type">نوع المصروف</label>
+                                <select id="expense-type" name="expense-type" required>
+                                    <option value="">اختر نوع المصروف</option>
+                                    <option value="food-drink">مصاريف أكل وشرب</option>
+                                    <option value="travel-tickets">مصاريف تذاكر سفر</option>
+                                    <option value="shobra-tools">مصاريف عدد وأدوات الشبرا</option>
+                                    <option value="salaries">مصاريف رواتب عمال</option>
+                                    <option value="phones-internet">مصاريف تليفونات وباقات إنترنت</option>
+                                    <option value="fuel-oil">مصاريف جاز وبنزين وزيوت</option>
+                                    <option value="maintenance">مصاريف صيانة</option>
+                                    <option value="rent-licenses">مصاريف إيجارات وتجديد ورخص تجارية</option>
+                                    <option value="miscellaneous">مصروفات متنوعة</option>
+                                    <option value="market-purchases">إجمالي مشتريات السوق</option>
+                                    <option value="container-shipping">سداد قيمة شحن حاوية</option>
+                                    <option value="industrial-clients">عملاء الصناعية</option>
+                                    <option value="shobra-industrial-10">مصروفات صناعية 10</option>
+                                    <option value="haj-ramadan-expense">مصروفات الحاج رمضان</option>
+                                    <option value="custom">نوع جديد...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="custom-expense-type-group" style="display: none;">
+                                <label for="custom-expense-type">نوع المصروف الجديد</label>
+                                <input type="text" id="custom-expense-type" name="custom-expense-type" placeholder="أدخل نوع المصروف الجديد">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expense-amount">المبلغ</label>
+                                <input type="number" id="expense-amount" name="expense-amount" step="0.01" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expense-currency">العملة</label>
+                                <select id="expense-currency" name="expense-currency" required>
+                                    <option value="AED">درهم إماراتي (AED)</option>
+                                    <option value="EGP">جنيه مصري (EGP)</option>
+                                    <option value="USD">دولار أمريكي (USD)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="expense-client-group" style="display: none;">
+                                <label for="expense-client">العميل</label>
+                                <select id="expense-client" name="expense-client">
+                                    <option value="">اختر العميل</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="expense-description">الوصف</label>
+                                <textarea id="expense-description" name="expense-description" rows="3" placeholder="وصف تفصيلي للمصروف"></textarea>
+                            </div>
+
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> حفظ المصروف
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fas fa-undo"></i> إعادة تعيين
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expense List -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-list"></i> قائمة المصروفات اليومية</h3>
+                    <div class="card-actions">
+                        <button class="btn btn-info btn-sm" onclick="exportExpenseData()">
+                            <i class="fas fa-download"></i> تصدير
+                        </button>
+                        <button class="btn btn-success btn-sm" onclick="printExpenseData()">
+                            <i class="fas fa-print"></i> طباعة
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table" id="expense-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>نوع المصروف</th>
+                                    <th>المبلغ</th>
+                                    <th>العملة</th>
+                                    <th>الوصف</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Expense data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Haj Ramadan Section -->
+        <section id="haj-ramadan" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-user-tie"></i> حساب الحاج رمضان</h1>
+                <p>إدارة حساب الحاج رمضان وتتبع المعاملات</p>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="dashboard-grid">
+                <div class="card haj-ramadan-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-plus-circle"></i> إجمالي الإيرادات</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount" id="haj-ramadan-total-credits">0.00</div>
+                        <div class="currency">درهم</div>
+                    </div>
+                </div>
+
+                <div class="card haj-ramadan-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-minus-circle"></i> إجمالي المصروفات</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount" id="haj-ramadan-total-debits">0.00</div>
+                        <div class="currency">درهم</div>
+                    </div>
+                </div>
+
+                <div class="card haj-ramadan-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-balance-scale"></i> الرصيد الحالي</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount" id="haj-ramadan-current-balance">0.00</div>
+                        <div class="currency">درهم</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEW: Direct Credit Form -->
+            <div class="form-container">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%);">
+                        <h3><i class="fas fa-plus"></i> إضافة رصيد مباشر للحاج رمضان</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="haj-credit-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="haj-credit-date">التاريخ</label>
+                                <input type="date" id="haj-credit-date" name="haj-credit-date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="haj-credit-amount">المبلغ</label>
+                                <input type="number" id="haj-credit-amount" name="haj-credit-amount" step="0.01" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="haj-credit-currency">العملة</label>
+                                <select id="haj-credit-currency" name="haj-credit-currency" required>
+                                    <option value="AED">درهم إماراتي (AED)</option>
+                                    <option value="EGP">جنيه مصري (EGP)</option>
+                                    <option value="USD">دولار أمريكي (USD)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="haj-credit-description">الوصف</label>
+                                <textarea id="haj-credit-description" name="haj-credit-description" rows="3" placeholder="وصف تفصيلي للإيراد المباشر"></textarea>
+                            </div>
+
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn btn-direct-credit">
+                                    <i class="fas fa-plus"></i> إضافة رصيد
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fas fa-undo"></i> إعادة تعيين
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Debit Form -->
+            <div class="form-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-minus"></i> خصم من حساب الحاج رمضان</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="haj-debit-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="haj-debit-date">التاريخ</label>
+                                <input type="date" id="haj-debit-date" name="haj-debit-date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="haj-debit-type">نوع الخصم</label>
+                                <select id="haj-debit-type" name="haj-debit-type" required>
+                                    <option value="">اختر نوع الخصم</option>
+                                    <option value="container-cost">تكلفة حاوية</option>
+                                    <option value="shipping-fees">رسوم شحن</option>
+                                    <option value="customs-fees">رسوم جمركية</option>
+                                    <option value="handling-fees">رسوم مناولة</option>
+                                    <option value="storage-fees">رسوم تخزين</option>
+                                    <option value="transportation">نقل ومواصلات</option>
+                                    <option value="commission">عمولة</option>
+                                    <option value="other-expenses">مصروفات أخرى</option>
+                                    <option value="custom">نوع جديد...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="haj-custom-debit-type-group" style="display: none;">
+                                <label for="haj-custom-debit-type">نوع الخصم الجديد</label>
+                                <input type="text" id="haj-custom-debit-type" name="haj-custom-debit-type" placeholder="أدخل نوع الخصم الجديد">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="haj-debit-amount">المبلغ</label>
+                                <input type="number" id="haj-debit-amount" name="haj-debit-amount" step="0.01" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="haj-debit-currency">العملة</label>
+                                <select id="haj-debit-currency" name="haj-debit-currency" required>
+                                    <option value="AED">درهم إماراتي (AED)</option>
+                                    <option value="EGP">جنيه مصري (EGP)</option>
+                                    <option value="USD">دولار أمريكي (USD)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="haj-debit-description">الوصف</label>
+                                <textarea id="haj-debit-description" name="haj-debit-description" rows="3" placeholder="وصف تفصيلي للخصم"></textarea>
+                            </div>
+
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn btn-haj-ramadan">
+                                    <i class="fas fa-minus"></i> خصم من الحساب
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fas fa-undo"></i> إعادة تعيين
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-history"></i> تاريخ المعاملات - حساب الحاج رمضان</h3>
+                    <div class="card-actions">
+                        <button class="btn btn-info btn-sm" onclick="exportHajRamadanData()">
+                            <i class="fas fa-download"></i> تصدير
+                        </button>
+                        <button class="btn btn-success btn-sm" onclick="printHajRamadanData()">
+                            <i class="fas fa-print"></i> طباعة
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table" id="haj-ramadan-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>نوع المعاملة</th>
+                                    <th>النوع</th>
+                                    <th>المبلغ</th>
+                                    <th>العملة</th>
+                                    <th>المصدر</th>
+                                    <th>الوصف</th>
+                                    <th>الرصيد بعد المعاملة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Haj Ramadan transactions will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Management Section -->
+        <section id="clients" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-users"></i> إدارة العملاء</h1>
+                <p>إدارة جميع أسماء العملاء وحساباتهم</p>
+            </div>
+
+            <div class="form-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user-plus"></i> إضافة عميل جديد</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="client-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="client-name">اسم العميل</label>
+                                <input type="text" id="client-name" name="client-name" required placeholder="أدخل اسم العميل">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="client-contact">الشخص المسؤول</label>
+                                <input type="text" id="client-contact" name="client-contact" placeholder="اسم الشخص المسؤول">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="client-phone">رقم الهاتف</label>
+                                <input type="tel" id="client-phone" name="client-phone" placeholder="رقم الهاتف">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="client-email">البريد الإلكتروني</label>
+                                <input type="email" id="client-email" name="client-email" placeholder="البريد الإلكتروني">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="client-address">العنوان</label>
+                                <textarea id="client-address" name="client-address" rows="2" placeholder="عنوان العميل"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="client-industrial" name="client-industrial">
+                                    عميل صناعي
+                                </label>
+                            </div>
+
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> حفظ العميل
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fas fa-undo"></i> إعادة تعيين
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client List -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-list"></i> قائمة العملاء</h3>
+                    <div class="card-actions">
+                        <button class="btn btn-info btn-sm" onclick="exportClientData()">
+                            <i class="fas fa-download"></i> تصدير
+                        </button>
+                        <button class="btn btn-success btn-sm" onclick="printClientData()">
+                            <i class="fas fa-print"></i> طباعة
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table" id="client-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم العميل</th>
+                                    <th>الشخص المسؤول</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>النوع</th>
+                                    <th>الرصيد</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Client data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-chart-line"></i> التقارير</h1>
+                <p>تقارير الأرباح والخسائر والتحليلات المالية</p>
+            </div>
+
+            <div class="form-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-filter"></i> مولد التقرير</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="report-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="report-type">نوع التقرير</label>
+                                <select id="report-type" name="report-type" required>
+                                    <option value="daily">تقرير يومي</option>
+                                    <option value="monthly">تقرير شهري</option>
+                                    <option value="yearly">تقرير سنوي</option>
+                                    <option value="haj-ramadan">تقرير حساب الحاج رمضان</option>
+                                    <option value="custom">فترة مخصصة</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="report-start-date">من تاريخ</label>
+                                <input type="date" id="report-start-date" name="report-start-date">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="report-end-date">إلى تاريخ</label>
+                                <input type="date" id="report-end-date" name="report-end-date">
+                            </div>
+
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-chart-bar"></i> إنشاء التقرير
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Results -->
+            <div class="card" id="report-results" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-file-alt"></i> نتائج التقرير</h3>
+                    <div class="card-actions">
+                        <button class="btn btn-info btn-sm" onclick="exportReportData()">
+                            <i class="fas fa-download"></i> تصدير PDF
+                        </button>
+                        <button class="btn btn-success btn-sm" onclick="exportReportExcel()">
+                            <i class="fas fa-file-excel"></i> تصدير Excel
+                        </button>
+                        <button class="btn btn-warning btn-sm" onclick="printReport()">
+                            <i class="fas fa-print"></i> طباعة
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body" id="report-content">
+                    <!-- Report content will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-cog"></i> الإعدادات</h1>
+                <p>إعدادات النظام والميزات المتقدمة</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Auto-save Settings -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-save"></i> الحفظ التلقائي</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="auto-save-enabled" checked>
+                                تفعيل الحفظ التلقائي
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="auto-save-interval">فترة الحفظ (بالثواني)</label>
+                            <input type="number" id="auto-save-interval" value="30" min="10" max="300">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Management -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-database"></i> إدارة البيانات</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-info mb-2" onclick="exportAllData()">
+                            <i class="fas fa-download"></i> تصدير جميع البيانات
+                        </button>
+                        <button class="btn btn-warning mb-2" onclick="importData()">
+                            <i class="fas fa-upload"></i> استيراد البيانات
+                        </button>
+                        <button class="btn btn-success mb-2" onclick="backupData()">
+                            <i class="fas fa-shield-alt"></i> نسخة احتياطية
+                        </button>
+                        <button class="btn btn-danger" onclick="clearAllData()">
+                            <i class="fas fa-trash"></i> مسح جميع البيانات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Currency Settings -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-coins"></i> إعدادات العملة</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="default-currency">العملة الافتراضية</label>
+                            <select id="default-currency">
+                                <option value="AED">درهم إماراتي (AED)</option>
+                                <option value="EGP">جنيه مصري (EGP)</option>
+                                <option value="USD">دولار أمريكي (USD)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date Format Settings -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calendar"></i> تنسيق التاريخ</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="date-format">تنسيق التاريخ</label>
+                            <select id="date-format">
+                                <option value="dd/mm/yyyy">يوم/شهر/سنة</option>
+                                <option value="mm/dd/yyyy">شهر/يوم/سنة</option>
+                                <option value="yyyy-mm-dd">سنة-شهر-يوم</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Embedded JavaScript -->
+
+
+    <script>
+        // Application State
+        let appData = {
+            revenues: JSON.parse(localStorage.getItem('noorAlFajr_revenues') || '[]'),
+            expenses: JSON.parse(localStorage.getItem('noorAlFajr_expenses') || '[]'),
+            clients: JSON.parse(localStorage.getItem('noorAlFajr_clients') || '[]'),
+            settings: JSON.parse(localStorage.getItem('noorAlFajr_settings') || '{}'),
+            hajRamadanTransfers: JSON.parse(localStorage.getItem('noorAlFajr_hajRamadanTransfers') || '[]'),
+            hajRamadanDebits: JSON.parse(localStorage.getItem('noorAlFajr_hajRamadanDebits') || '[]'),
+            hajRamadanDirectCredits: JSON.parse(localStorage.getItem('noorAlFajr_hajRamadanDirectCredits') || '[]'), // NEW
+            clientTransferModels: JSON.parse(localStorage.getItem('noorAlFajr_clientTransferModels') || '[]')
+        };
+
+        // Auto-save functionality
+        let autoSaveInterval;
+        let isAutoSaveEnabled = true;
+        let autoSaveIntervalTime = 30000; // 30 seconds
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            startAutoSave();
+            setCurrentDate();
+            updateDashboard();
+            loadRecentTransactions();
+        });
+
+        function initializeApp() {
+            // Set default values
+            if (!appData.settings.currency) {
+                appData.settings.currency = 'AED';
+            }
+            if (!appData.settings.dateFormat) {
+                appData.settings.dateFormat = 'dd/mm/yyyy';
+            }
+            
+            // Apply settings
+            document.getElementById('default-currency').value = appData.settings.currency || 'AED';
+            document.getElementById('date-format').value = appData.settings.dateFormat || 'dd/mm/yyyy';
+            
+            // Load data into tables
+            loadRevenueTable();
+            loadExpenseTable();
+            loadClientTable();
+            loadHajRamadanTable();
+            loadClientOptions();
+            updateHajRamadanSummary();
+        }
+
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    showSection(section);
+                });
+            });
+
+            // Forms
+            document.getElementById('revenue-form').addEventListener('submit', handleRevenueSubmit);
+            document.getElementById('expense-form').addEventListener('submit', handleExpenseSubmit);
+            document.getElementById('haj-credit-form').addEventListener('submit', handleHajRamadanCreditSubmit); // NEW
+            document.getElementById('haj-debit-form').addEventListener('submit', handleHajRamadanDebitSubmit);
+            document.getElementById('client-form').addEventListener('submit', handleClientSubmit);
+            document.getElementById('report-form').addEventListener('submit', handleReportSubmit);
+
+            // Dynamic form fields
+            document.getElementById('revenue-type').addEventListener('change', handleRevenueTypeChange);
+            document.getElementById('expense-type').addEventListener('change', handleExpenseTypeChange);
+            document.getElementById('haj-debit-type').addEventListener('change', handleHajDebitTypeChange);
+
+            // Settings
+            document.getElementById('auto-save-enabled').addEventListener('change', function() {
+                isAutoSaveEnabled = this.checked;
+                if (isAutoSaveEnabled) {
+                    startAutoSave();
+                } else {
+                    stopAutoSave();
+                }
+            });
+
+            document.getElementById('auto-save-interval').addEventListener('change', function() {
+                autoSaveIntervalTime = parseInt(this.value) * 1000;
+                if (isAutoSaveEnabled) {
+                    startAutoSave();
+                }
+            });
+        }
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Add active class to corresponding nav link
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+        }
+
+        function setCurrentDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('revenue-date').value = today;
+            document.getElementById('expense-date').value = today;
+            document.getElementById('haj-credit-date').value = today; // NEW
+            document.getElementById('haj-debit-date').value = today;
+        }
+
+        function handleRevenueTypeChange() {
+            const revenueType = document.getElementById('revenue-type').value;
+            const customGroup = document.getElementById('custom-revenue-type-group');
+            const clientGroup = document.getElementById('revenue-client-group');
+
+            if (revenueType === 'custom') {
+                customGroup.style.display = 'block';
+            } else {
+                customGroup.style.display = 'none';
+            }
+
+            if (revenueType === 'client-transfer-models') {
+                clientGroup.style.display = 'block';
+            } else {
+                clientGroup.style.display = 'none';
+            }
+        }
+
+        function handleExpenseTypeChange() {
+            const expenseType = document.getElementById('expense-type').value;
+            const customGroup = document.getElementById('custom-expense-type-group');
+            const clientGroup = document.getElementById('expense-client-group');
+
+            if (expenseType === 'custom') {
+                customGroup.style.display = 'block';
+            } else {
+                customGroup.style.display = 'none';
+            }
+
+            if (expenseType === 'container-shipping' || expenseType === 'industrial-clients') {
+                clientGroup.style.display = 'block';
+            } else {
+                clientGroup.style.display = 'none';
+            }
+        }
+
+        function handleHajDebitTypeChange() {
+            const debitType = document.getElementById('haj-debit-type').value;
+            const customGroup = document.getElementById('haj-custom-debit-type-group');
+
+            if (debitType === 'custom') {
+                customGroup.style.display = 'block';
+            } else {
+                customGroup.style.display = 'none';
+            }
+        }
+
+        function handleRevenueSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const revenue = {
+                id: Date.now(),
+                date: formData.get('revenue-date'),
+                type: formData.get('revenue-type'),
+                customType: formData.get('custom-revenue-type'),
+                amount: parseFloat(formData.get('revenue-amount')),
+                currency: formData.get('revenue-currency'),
+                client: formData.get('revenue-client'),
+                description: formData.get('revenue-description'),
+                timestamp: new Date().toISOString()
+            };
+
+            // Handle custom type
+            if (revenue.type === 'custom' && revenue.customType) {
+                revenue.type = revenue.customType;
+            }
+
+            // Handle Haj Ramadan transfers
+            if (revenue.type === 'haj-ramadan-transfer') {
+                appData.hajRamadanTransfers.push({
+                    id: revenue.id,
+                    date: revenue.date,
+                    amount: revenue.amount,
+                    currency: revenue.currency,
+                    description: revenue.description,
+                    type: 'credit',
+                    source: 'revenue'
+                });
+            }
+
+            // Handle client transfer models
+            if (revenue.type === 'client-transfer-models' && revenue.client) {
+                appData.clientTransferModels.push({
+                    id: revenue.id,
+                    clientId: revenue.client,
+                    date: revenue.date,
+                    amount: revenue.amount,
+                    currency: revenue.currency,
+                    description: revenue.description,
+                    status: 'pending'
+                });
+            }
+
+            appData.revenues.push(revenue);
+            saveAllData();
+            loadRevenueTable();
+            updateDashboard();
+            updateHajRamadanSummary();
+            e.target.reset();
+            setCurrentDate();
+            showToast('تم حفظ الإيراد بنجاح', 'success');
+        }
+
+        function handleExpenseSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const expense = {
+                id: Date.now(),
+                date: formData.get('expense-date'),
+                type: formData.get('expense-type'),
+                customType: formData.get('custom-expense-type'),
+                amount: parseFloat(formData.get('expense-amount')),
+                currency: formData.get('expense-currency'),
+                client: formData.get('expense-client'),
+                description: formData.get('expense-description'),
+                timestamp: new Date().toISOString()
+            };
+
+            // Handle custom type
+            if (expense.type === 'custom' && expense.customType) {
+                expense.type = expense.customType;
+            }
+
+            // Handle Haj Ramadan expenses
+            if (expense.type === 'haj-ramadan-expense') {
+                appData.hajRamadanDebits.push({
+                    id: expense.id,
+                    date: expense.date,
+                    amount: expense.amount,
+                    currency: expense.currency,
+                    description: expense.description,
+                    type: 'debit',
+                    source: 'expense',
+                    debitType: 'general-expense'
+                });
+            }
+
+            appData.expenses.push(expense);
+            saveAllData();
+            loadExpenseTable();
+            updateDashboard();
+            updateHajRamadanSummary();
+            e.target.reset();
+            setCurrentDate();
+            showToast('تم حفظ المصروف بنجاح', 'success');
+        }
+
+        // NEW: Handle Haj Ramadan Direct Credit Submit
+        function handleHajRamadanCreditSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const credit = {
+                id: Date.now(),
+                date: formData.get('haj-credit-date'),
+                amount: parseFloat(formData.get('haj-credit-amount')),
+                currency: formData.get('haj-credit-currency'),
+                description: formData.get('haj-credit-description'),
+                timestamp: new Date().toISOString(),
+                source: 'direct-credit'
+            };
+
+            // Add to Haj Ramadan direct credits
+            appData.hajRamadanDirectCredits.push({
+                id: credit.id,
+                date: credit.date,
+                amount: credit.amount,
+                currency: credit.currency,
+                description: credit.description,
+                type: 'credit',
+                source: 'direct-credit'
+            });
+
+            saveAllData();
+            loadHajRamadanTable();
+            updateHajRamadanSummary();
+            updateDashboard();
+            e.target.reset();
+            setCurrentDate();
+            showToast('تم إضافة الرصيد لحساب الحاج رمضان بنجاح', 'success');
+        }
+
+        function handleHajRamadanDebitSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const debit = {
+                id: Date.now(),
+                date: formData.get('haj-debit-date'),
+                type: formData.get('haj-debit-type'),
+                customType: formData.get('haj-custom-debit-type'),
+                amount: parseFloat(formData.get('haj-debit-amount')),
+                currency: formData.get('haj-debit-currency'),
+                description: formData.get('haj-debit-description'),
+                timestamp: new Date().toISOString(),
+                source: 'direct-debit'
+            };
+
+            // Handle custom type
+            if (debit.type === 'custom' && debit.customType) {
+                debit.type = debit.customType;
+            }
+
+            // Add to Haj Ramadan debits
+            appData.hajRamadanDebits.push({
+                id: debit.id,
+                date: debit.date,
+                amount: debit.amount,
+                currency: debit.currency,
+                description: debit.description,
+                type: 'debit',
+                source: 'direct-debit',
+                debitType: debit.type
+            });
+
+            saveAllData();
+            loadHajRamadanTable();
+            updateHajRamadanSummary();
+            updateDashboard();
+            e.target.reset();
+            setCurrentDate();
+            showToast('تم خصم المبلغ من حساب الحاج رمضان بنجاح', 'success');
+        }
+
+        function handleClientSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const client = {
+                id: Date.now(),
+                name: formData.get('client-name'),
+                contact: formData.get('client-contact'),
+                phone: formData.get('client-phone'),
+                email: formData.get('client-email'),
+                address: formData.get('client-address'),
+                isIndustrial: formData.get('client-industrial') === 'on',
+                balance: 0,
+                timestamp: new Date().toISOString()
+            };
+
+            appData.clients.push(client);
+            saveAllData();
+            loadClientTable();
+            loadClientOptions();
+            e.target.reset();
+            showToast('تم حفظ العميل بنجاح', 'success');
+        }
+
+        function handleReportSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const reportType = formData.get('report-type');
+            const startDate = formData.get('report-start-date');
+            const endDate = formData.get('report-end-date');
+
+            generateReport(reportType, startDate, endDate);
+        }
+
+        function loadRevenueTable() {
+            const tbody = document.querySelector('#revenue-table tbody');
+            tbody.innerHTML = '';
+
+            appData.revenues.forEach(revenue => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatDate(revenue.date)}</td>
+                    <td>${getRevenueTypeLabel(revenue.type)}</td>
+                    <td>${revenue.amount.toFixed(2)}</td>
+                    <td>${revenue.currency}</td>
+                    <td>${revenue.description || '-'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" onclick="editRevenue(${revenue.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteRevenue(${revenue.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function loadExpenseTable() {
+            const tbody = document.querySelector('#expense-table tbody');
+            tbody.innerHTML = '';
+
+            appData.expenses.forEach(expense => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatDate(expense.date)}</td>
+                    <td>${getExpenseTypeLabel(expense.type)}</td>
+                    <td>${expense.amount.toFixed(2)}</td>
+                    <td>${expense.currency}</td>
+                    <td>${expense.description || '-'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" onclick="editExpense(${expense.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteExpense(${expense.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function loadClientTable() {
+            const tbody = document.querySelector('#client-table tbody');
+            tbody.innerHTML = '';
+
+            appData.clients.forEach(client => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${client.name}</td>
+                    <td>${client.contact || '-'}</td>
+                    <td>${client.phone || '-'}</td>
+                    <td>${client.isIndustrial ? 'صناعي' : 'عادي'}</td>
+                    <td>${client.balance.toFixed(2)} درهم</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" onclick="viewClientDetails(${client.id})">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-sm btn-warning" onclick="editClient(${client.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteClient(${client.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // UPDATED: Load Haj Ramadan Table with source information
+        function loadHajRamadanTable() {
+            const tbody = document.querySelector('#haj-ramadan-table tbody');
+            tbody.innerHTML = '';
+
+            // Combine credits from revenue transfers, direct credits, and debits
+            const allTransactions = [
+                ...appData.hajRamadanTransfers.map(t => ({...t, transactionType: 'credit'})),
+                ...appData.hajRamadanDirectCredits.map(c => ({...c, transactionType: 'credit'})), // NEW
+                ...appData.hajRamadanDebits.map(d => ({...d, transactionType: 'debit'}))
+            ].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            let runningBalance = 0;
+
+            allTransactions.forEach(transaction => {
+                const amountInAED = transaction.currency === 'AED' ? transaction.amount : convertToAED(transaction.amount, transaction.currency);
+                
+                if (transaction.transactionType === 'credit') {
+                    runningBalance += amountInAED;
+                } else {
+                    runningBalance -= amountInAED;
+                }
+
+                const row = document.createElement('tr');
+                const typeLabel = transaction.transactionType === 'credit' ? 
+                    'إيراد' : 
+                    getHajRamadanDebitTypeLabel(transaction.debitType || transaction.type);
+                
+                // NEW: Source badge
+                let sourceBadge = '';
+                if (transaction.source === 'revenue') {
+                    sourceBadge = '<span class="source-badge revenue">من الإيرادات العامة</span>';
+                } else if (transaction.source === 'direct-credit') {
+                    sourceBadge = '<span class="source-badge direct-credit">إضافة مباشرة</span>';
+                } else if (transaction.source === 'direct-debit') {
+                    sourceBadge = '<span class="source-badge direct-debit">خصم مباشر</span>';
+                }
+                
+                row.innerHTML = `
+                    <td>${formatDate(transaction.date)}</td>
+                    <td>
+                        <span class="transaction-badge ${transaction.transactionType}">
+                            ${transaction.transactionType === 'credit' ? 'إيراد' : 'خصم'}
+                        </span>
+                    </td>
+                    <td>${typeLabel}</td>
+                    <td>${transaction.amount.toFixed(2)}</td>
+                    <td>${transaction.currency}</td>
+                    <td>${sourceBadge}</td>
+                    <td>${transaction.description || '-'}</td>
+                    <td>${runningBalance.toFixed(2)} درهم</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" onclick="viewHajRamadanTransaction(${transaction.id}, '${transaction.transactionType}', '${transaction.source}')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteHajRamadanTransaction(${transaction.id}, '${transaction.transactionType}', '${transaction.source}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function loadClientOptions() {
+            const revenueSelect = document.getElementById('revenue-client');
+            const expenseSelect = document.getElementById('expense-client');
+            
+            [revenueSelect, expenseSelect].forEach(select => {
+                select.innerHTML = '<option value="">اختر العميل</option>';
+                
+                appData.clients.forEach(client => {
+                    const option = document.createElement('option');
+                    option.value = client.id;
+                    option.textContent = client.name;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        function updateDashboard() {
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Calculate daily totals
+            const dailyRevenues = appData.revenues.filter(r => r.date === today);
+            const dailyExpenses = appData.expenses.filter(e => e.date === today);
+            
+            const dailyRevenueTotal = dailyRevenues.reduce((sum, r) => sum + (r.currency === 'AED' ? r.amount : convertToAED(r.amount, r.currency)), 0);
+            const dailyExpenseTotal = dailyExpenses.reduce((sum, e) => sum + (e.currency === 'AED' ? e.amount : convertToAED(e.amount, e.currency)), 0);
+            const dailyNet = dailyRevenueTotal - dailyExpenseTotal;
+            
+            // Calculate Haj Ramadan balance
+            const hajRamadanBalance = calculateHajRamadanBalance();
+
+            // Update dashboard cards
+            document.getElementById('daily-revenue-total').textContent = dailyRevenueTotal.toFixed(2);
+            document.getElementById('daily-expense-total').textContent = dailyExpenseTotal.toFixed(2);
+            document.getElementById('daily-net').textContent = dailyNet.toFixed(2);
+            document.getElementById('haj-ramadan-balance').textContent = hajRamadanBalance.toFixed(2);
+        }
+
+        // UPDATED: Update Haj Ramadan Summary to include direct credits
+        function updateHajRamadanSummary() {
+            const totalCreditsFromRevenue = appData.hajRamadanTransfers.reduce((sum, t) => {
+                return sum + (t.currency === 'AED' ? t.amount : convertToAED(t.amount, t.currency));
+            }, 0);
+
+            const totalDirectCredits = appData.hajRamadanDirectCredits.reduce((sum, c) => {
+                return sum + (c.currency === 'AED' ? c.amount : convertToAED(c.amount, c.currency));
+            }, 0);
+
+            const totalCredits = totalCreditsFromRevenue + totalDirectCredits;
+
+            const totalDebits = appData.hajRamadanDebits.reduce((sum, d) => {
+                return sum + (d.currency === 'AED' ? d.amount : convertToAED(d.amount, d.currency));
+            }, 0);
+
+            const currentBalance = totalCredits - totalDebits;
+
+            document.getElementById('haj-ramadan-total-credits').textContent = totalCredits.toFixed(2);
+            document.getElementById('haj-ramadan-total-debits').textContent = totalDebits.toFixed(2);
+            document.getElementById('haj-ramadan-current-balance').textContent = currentBalance.toFixed(2);
+        }
+
+        // UPDATED: Calculate Haj Ramadan Balance to include direct credits
+        function calculateHajRamadanBalance() {
+            const totalCreditsFromRevenue = appData.hajRamadanTransfers.reduce((sum, t) => {
+                return sum + (t.currency === 'AED' ? t.amount : convertToAED(t.amount, t.currency));
+            }, 0);
+
+            const totalDirectCredits = appData.hajRamadanDirectCredits.reduce((sum, c) => {
+                return sum + (c.currency === 'AED' ? c.amount : convertToAED(c.amount, c.currency));
+            }, 0);
+
+            const totalCredits = totalCreditsFromRevenue + totalDirectCredits;
+
+            const totalDebits = appData.hajRamadanDebits.reduce((sum, d) => {
+                return sum + (d.currency === 'AED' ? d.amount : convertToAED(d.amount, d.currency));
+            }, 0);
+
+            return totalCredits - totalDebits;
+        }
+
+        function loadRecentTransactions() {
+            const tbody = document.querySelector('#recent-transactions-table tbody');
+            tbody.innerHTML = '';
+
+            // Combine revenues, expenses, and Haj Ramadan transactions
+            const allTransactions = [
+                ...appData.revenues.map(r => ({...r, transactionType: 'revenue'})),
+                ...appData.expenses.map(e => ({...e, transactionType: 'expense'})),
+                ...appData.hajRamadanDirectCredits.map(c => ({...c, transactionType: 'haj-ramadan-credit'})), // NEW
+                ...appData.hajRamadanDebits.filter(d => d.source === 'direct-debit').map(d => ({...d, transactionType: 'haj-ramadan-debit'}))
+            ].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 10);
+
+            allTransactions.forEach(transaction => {
+                const row = document.createElement('tr');
+                let typeLabel = '';
+                let badgeClass = '';
+                
+                switch(transaction.transactionType) {
+                    case 'revenue':
+                        typeLabel = getRevenueTypeLabel(transaction.type);
+                        badgeClass = 'success';
+                        break;
+                    case 'expense':
+                        typeLabel = getExpenseTypeLabel(transaction.type);
+                        badgeClass = 'danger';
+                        break;
+                    case 'haj-ramadan-credit': // NEW
+                        typeLabel = 'إضافة رصيد مباشر للحاج رمضان';
+                        badgeClass = 'success';
+                        break;
+                    case 'haj-ramadan-debit':
+                        typeLabel = getHajRamadanDebitTypeLabel(transaction.debitType || transaction.type);
+                        badgeClass = 'danger';
+                        break;
+                }
+                
+                row.innerHTML = `
+                    <td>${formatDate(transaction.date)}</td>
+                    <td><span class="transaction-badge ${badgeClass}">${typeLabel}</span></td>
+                    <td>${transaction.description || '-'}</td>
+                    <td>${transaction.amount.toFixed(2)} ${transaction.currency}</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" onclick="viewTransaction('${transaction.transactionType}', ${transaction.id})">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function generateReport(type = 'daily', startDate = null, endDate = null) {
+            let filteredRevenues = appData.revenues;
+            let filteredExpenses = appData.expenses;
+            let filteredHajRamadanTransfers = appData.hajRamadanTransfers;
+            let filteredHajRamadanDirectCredits = appData.hajRamadanDirectCredits; // NEW
+            let filteredHajRamadanDebits = appData.hajRamadanDebits;
+
+            const today = new Date();
+            let reportStartDate, reportEndDate;
+
+            // Determine date range based on report type
+            switch(type) {
+                case 'daily':
+                    reportStartDate = reportEndDate = today.toISOString().split('T')[0];
+                    break;
+                case 'monthly':
+                    reportStartDate = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split('T')[0];
+                    reportEndDate = new Date(today.getFullYear(), today.getMonth() + 1, 0).toISOString().split('T')[0];
+                    break;
+                case 'yearly':
+                    reportStartDate = new Date(today.getFullYear(), 0, 1).toISOString().split('T')[0];
+                    reportEndDate = new Date(today.getFullYear(), 11, 31).toISOString().split('T')[0];
+                    break;
+                case 'custom':
+                    reportStartDate = startDate;
+                    reportEndDate = endDate;
+                    break;
+                case 'haj-ramadan':
+                    // No date filtering for Haj Ramadan report
+                    break;
+            }
+
+            // Filter data by date range (except for Haj Ramadan report)
+            if (type !== 'haj-ramadan' && reportStartDate && reportEndDate) {
+                filteredRevenues = appData.revenues.filter(r => r.date >= reportStartDate && r.date <= reportEndDate);
+                filteredExpenses = appData.expenses.filter(e => e.date >= reportStartDate && e.date <= reportEndDate);
+                filteredHajRamadanTransfers = appData.hajRamadanTransfers.filter(t => t.date >= reportStartDate && t.date <= reportEndDate);
+                filteredHajRamadanDirectCredits = appData.hajRamadanDirectCredits.filter(c => c.date >= reportStartDate && c.date <= reportEndDate); // NEW
+                filteredHajRamadanDebits = appData.hajRamadanDebits.filter(d => d.date >= reportStartDate && d.date <= reportEndDate);
+            }
+
+            // Calculate totals
+            const totalRevenue = filteredRevenues.reduce((sum, r) => sum + (r.currency === 'AED' ? r.amount : convertToAED(r.amount, r.currency)), 0);
+            const totalExpense = filteredExpenses.reduce((sum, e) => sum + (e.currency === 'AED' ? e.amount : convertToAED(e.amount, e.currency)), 0);
+            const netProfit = totalRevenue - totalExpense;
+            const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+
+            // Calculate Haj Ramadan totals
+            const hajRamadanCreditsFromRevenue = filteredHajRamadanTransfers.reduce((sum, t) => sum + (t.currency === 'AED' ? t.amount : convertToAED(t.amount, t.currency)), 0);
+            const hajRamadanDirectCreditsTotal = filteredHajRamadanDirectCredits.reduce((sum, c) => sum + (c.currency === 'AED' ? c.amount : convertToAED(c.amount, c.currency)), 0); // NEW
+            const hajRamadanCredits = hajRamadanCreditsFromRevenue + hajRamadanDirectCreditsTotal;
+            const hajRamadanDebits = filteredHajRamadanDebits.reduce((sum, d) => sum + (d.currency === 'AED' ? d.amount : convertToAED(d.amount, d.currency)), 0);
+            const hajRamadanBalance = hajRamadanCredits - hajRamadanDebits;
+
+            // Group data by type
+            const revenueByType = groupByType(filteredRevenues, 'revenue');
+            const expenseByType = groupByType(filteredExpenses, 'expense');
+            const hajRamadanDebitsByType = groupHajRamadanDebitsByType(filteredHajRamadanDebits);
+
+            // Generate report HTML
+            let reportHTML = `
+                <div class="report-summary">
+                    <h2>تقرير ${getReportTypeLabel(type)}</h2>
+                    <p class="report-period">الفترة: ${reportStartDate ? formatDate(reportStartDate) : 'جميع الفترات'} - ${reportEndDate ? formatDate(reportEndDate) : 'حتى اليوم'}</p>
+                    
+                    <div class="summary-grid">
+            `;
+
+            if (type !== 'haj-ramadan') {
+                reportHTML += `
+                        <div class="summary-item total-revenue">
+                            <h3>إجمالي الإيرادات</h3>
+                            <div class="amount">${totalRevenue.toFixed(2)} درهم</div>
+                        </div>
+                        <div class="summary-item total-expense">
+                            <h3>إجمالي المصروفات</h3>
+                            <div class="amount">${totalExpense.toFixed(2)} درهم</div>
+                        </div>
+                        <div class="summary-item net-profit">
+                            <h3>صافي الربح</h3>
+                            <div class="amount">${netProfit.toFixed(2)} درهم</div>
+                        </div>
+                        <div class="summary-item profit-margin">
+                            <h3>هامش الربح</h3>
+                            <div class="amount">${profitMargin.toFixed(1)}%</div>
+                        </div>
+                `;
+            }
+
+            if (type === 'haj-ramadan' || hajRamadanCredits > 0 || hajRamadanDebits > 0) {
+                reportHTML += `
+                        <div class="summary-item haj-ramadan-credits">
+                            <h3>إيرادات الحاج رمضان</h3>
+                            <div class="amount">${hajRamadanCredits.toFixed(2)} درهم</div>
+                            <small>من الإيرادات العامة: ${hajRamadanCreditsFromRevenue.toFixed(2)} درهم</small><br>
+                            <small>إضافات مباشرة: ${hajRamadanDirectCreditsTotal.toFixed(2)} درهم</small>
+                        </div>
+                        <div class="summary-item haj-ramadan-debits">
+                            <h3>مصروفات الحاج رمضان</h3>
+                            <div class="amount">${hajRamadanDebits.toFixed(2)} درهم</div>
+                        </div>
+                        <div class="summary-item haj-ramadan-balance">
+                            <h3>رصيد الحاج رمضان</h3>
+                            <div class="amount">${hajRamadanBalance.toFixed(2)} درهم</div>
+                        </div>
+                `;
+            }
+
+            reportHTML += `
+                    </div>
+                </div>
+
+                <div class="report-details">
+            `;
+
+            // Add revenue details if not Haj Ramadan only report
+            if (type !== 'haj-ramadan') {
+                reportHTML += `
+                    <div class="report-section">
+                        <h3>تفصيل الإيرادات حسب النوع</h3>
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>نوع الإيراد</th>
+                                    <th>عدد المعاملات</th>
+                                    <th>المبلغ الإجمالي</th>
+                                    <th>النسبة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${Object.entries(revenueByType).map(([type, data]) => `
+                                    <tr>
+                                        <td>${getRevenueTypeLabel(type)}</td>
+                                        <td>${data.count}</td>
+                                        <td>${data.total.toFixed(2)} درهم</td>
+                                        <td>${totalRevenue > 0 ? (data.total / totalRevenue * 100).toFixed(1) : 0}%</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="report-section">
+                        <h3>تفصيل المصروفات حسب النوع</h3>
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>نوع المصروف</th>
+                                    <th>عدد المعاملات</th>
+                                    <th>المبلغ الإجمالي</th>
+                                    <th>النسبة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${Object.entries(expenseByType).map(([type, data]) => `
+                                    <tr>
+                                        <td>${getExpenseTypeLabel(type)}</td>
+                                        <td>${data.count}</td>
+                                        <td>${data.total.toFixed(2)} درهم</td>
+                                        <td>${totalExpense > 0 ? (data.total / totalExpense * 100).toFixed(1) : 0}%</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            // Add Haj Ramadan details if relevant
+            if (type === 'haj-ramadan' || hajRamadanDebits > 0) {
+                reportHTML += `
+                    <div class="report-section">
+                        <h3>تفصيل مصروفات الحاج رمضان حسب النوع</h3>
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>نوع المصروف</th>
+                                    <th>عدد المعاملات</th>
+                                    <th>المبلغ الإجمالي</th>
+                                    <th>النسبة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${Object.entries(hajRamadanDebitsByType).map(([type, data]) => `
+                                    <tr>
+                                        <td>${getHajRamadanDebitTypeLabel(type)}</td>
+                                        <td>${data.count}</td>
+                                        <td>${data.total.toFixed(2)} درهم</td>
+                                        <td>${hajRamadanDebits > 0 ? (data.total / hajRamadanDebits * 100).toFixed(1) : 0}%</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            reportHTML += `
+                    <div class="report-section">
+                        <h3>التحليل والتوصيات</h3>
+                        <div class="analysis">
+                            ${generateAnalysis(totalRevenue, totalExpense, netProfit, profitMargin, revenueByType, expenseByType, hajRamadanBalance)}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('report-content').innerHTML = reportHTML;
+            document.getElementById('report-results').style.display = 'block';
+            showToast('تم إنشاء التقرير بنجاح', 'success');
+        }
+
+        function getReportTypeLabel(type) {
+            const labels = {
+                'daily': 'يومي',
+                'monthly': 'شهري',
+                'yearly': 'سنوي',
+                'haj-ramadan': 'حساب الحاج رمضان',
+                'custom': 'فترة مخصصة'
+            };
+            return labels[type] || type;
+        }
+
+        function groupByType(transactions, transactionType) {
+            const grouped = {};
+            transactions.forEach(transaction => {
+                const type = transaction.type;
+                if (!grouped[type]) {
+                    grouped[type] = { count: 0, total: 0 };
+                }
+                grouped[type].count++;
+                grouped[type].total += transaction.currency === 'AED' ? transaction.amount : convertToAED(transaction.amount, transaction.currency);
+            });
+            return grouped;
+        }
+
+        function groupHajRamadanDebitsByType(debits) {
+            const grouped = {};
+            debits.forEach(debit => {
+                const type = debit.debitType || debit.type;
+                if (!grouped[type]) {
+                    grouped[type] = { count: 0, total: 0 };
+                }
+                grouped[type].count++;
+                grouped[type].total += debit.currency === 'AED' ? debit.amount : convertToAED(debit.amount, debit.currency);
+            });
+            return grouped;
+        }
+
+        function generateAnalysis(totalRevenue, totalExpense, netProfit, profitMargin, revenueByType, expenseByType, hajRamadanBalance) {
+            let analysis = '<ul>';
+            
+            if (netProfit > 0) {
+                analysis += `<li><strong>الوضع المالي إيجابي:</strong> تحقق ربح قدره ${netProfit.toFixed(2)} درهم بهامش ربح ${profitMargin.toFixed(1)}%</li>`;
+            } else {
+                analysis += `<li><strong>تحذير:</strong> تم تسجيل خسارة قدرها ${Math.abs(netProfit).toFixed(2)} درهم</li>`;
+            }
+
+            // Haj Ramadan analysis
+            if (hajRamadanBalance !== undefined) {
+                if (hajRamadanBalance > 0) {
+                    analysis += `<li><strong>رصيد الحاج رمضان إيجابي:</strong> ${hajRamadanBalance.toFixed(2)} درهم متاح في الحساب</li>`;
+                } else if (hajRamadanBalance < 0) {
+                    analysis += `<li><strong>تحذير:</strong> رصيد الحاج رمضان سالب بقيمة ${Math.abs(hajRamadanBalance).toFixed(2)} درهم</li>`;
+                } else {
+                    analysis += `<li><strong>رصيد الحاج رمضان متوازن:</strong> لا يوجد رصيد متبقي</li>`;
+                }
+            }
+
+            // Find top revenue source
+            const topRevenueSource = Object.entries(revenueByType).sort((a, b) => b[1].total - a[1].total)[0];
+            if (topRevenueSource) {
+                analysis += `<li><strong>أكبر مصدر إيراد:</strong> ${getRevenueTypeLabel(topRevenueSource[0])} بقيمة ${topRevenueSource[1].total.toFixed(2)} درهم</li>`;
+            }
+
+            // Find top expense category
+            const topExpenseCategory = Object.entries(expenseByType).sort((a, b) => b[1].total - a[1].total)[0];
+            if (topExpenseCategory) {
+                analysis += `<li><strong>أكبر بند مصروفات:</strong> ${getExpenseTypeLabel(topExpenseCategory[0])} بقيمة ${topExpenseCategory[1].total.toFixed(2)} درهم</li>`;
+            }
+
+            // Recommendations
+            if (profitMargin < 10) {
+                analysis += '<li><strong>توصية:</strong> هامش الربح منخفض، يُنصح بمراجعة المصروفات وتحسين الإيرادات</li>';
+            }
+            
+            if (totalExpense > totalRevenue * 0.8) {
+                analysis += '<li><strong>تحذير:</strong> المصروفات مرتفعة نسبياً، يُنصح بمراجعة وتحسين الكفاءة التشغيلية</li>';
+            }
+
+            analysis += '</ul>';
+            return analysis;
+        }
+
+        // Utility functions
+        function convertToAED(amount, fromCurrency) {
+            // Simple conversion rates (should be updated with real rates)
+            const rates = {
+                'USD': 3.67,
+                'EGP': 0.12,
+                'AED': 1
+            };
+            return amount * (rates[fromCurrency] || 1);
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-AE');
+        }
+
+        function getRevenueTypeLabel(type) {
+            const labels = {
+                'scrap-sales': 'مبيع سكراب',
+                'haj-ramadan-transfer': 'تحويلات الحاج رمضان',
+                'client-container-loading': 'تحميل حاويات الزباين',
+                'client-transfer-models': 'نماذج تحويل الزباين',
+                'miscellaneous': 'إيرادات متنوعة',
+                'bank-withdrawal': 'سحب من البنك',
+                'shobra-industrial-10': 'إيرادات شبرا صناعية 10'
+            };
+            return labels[type] || type;
+        }
+
+        function getExpenseTypeLabel(type) {
+            const labels = {
+                'food-drink': 'مصاريف أكل وشرب',
+                'travel-tickets': 'مصاريف تذاكر سفر',
+                'shobra-tools': 'مصاريف عدد وأدوات الشبرا',
+                'salaries': 'مصاريف رواتب عمال',
+                'phones-internet': 'مصاريف تليفونات وباقات إنترنت',
+                'fuel-oil': 'مصاريف جاز وبنزين وزيوت',
+                'maintenance': 'مصاريف صيانة',
+                'rent-licenses': 'مصاريف إيجارات وتجديد ورخص تجارية',
+                'miscellaneous': 'مصروفات متنوعة',
+                'market-purchases': 'إجمالي مشتريات السوق',
+                'container-shipping': 'سداد قيمة شحن حاوية',
+                'industrial-clients': 'عملاء الصناعية',
+                'shobra-industrial-10': 'مصروفات صناعية 10',
+                'haj-ramadan-expense': 'مصروفات الحاج رمضان'
+            };
+            return labels[type] || type;
+        }
+
+        function getHajRamadanDebitTypeLabel(type) {
+            const labels = {
+                'container-cost': 'تكلفة حاوية',
+                'shipping-fees': 'رسوم شحن',
+                'customs-fees': 'رسوم جمركية',
+                'handling-fees': 'رسوم مناولة',
+                'storage-fees': 'رسوم تخزين',
+                'transportation': 'نقل ومواصلات',
+                'commission': 'عمولة',
+                'other-expenses': 'مصروفات أخرى',
+                'general-expense': 'مصروف عام'
+            };
+            return labels[type] || type;
+        }
+
+        // Auto-save functions
+        function startAutoSave() {
+            if (autoSaveInterval) {
+                clearInterval(autoSaveInterval);
+            }
+            
+            autoSaveInterval = setInterval(() => {
+                if (isAutoSaveEnabled) {
+                    saveAllData();
+                    showAutoSaveIndicator();
+                }
+            }, autoSaveIntervalTime);
+        }
+
+        function stopAutoSave() {
+            if (autoSaveInterval) {
+                clearInterval(autoSaveInterval);
+                autoSaveInterval = null;
+            }
+        }
+
+        function showAutoSaveIndicator() {
+            const indicator = document.getElementById('auto-save-indicator');
+            indicator.classList.add('show');
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+
+        // UPDATED: Save all data including direct credits
+        function saveAllData() {
+            try {
+                localStorage.setItem('noorAlFajr_revenues', JSON.stringify(appData.revenues));
+                localStorage.setItem('noorAlFajr_expenses', JSON.stringify(appData.expenses));
+                localStorage.setItem('noorAlFajr_clients', JSON.stringify(appData.clients));
+                localStorage.setItem('noorAlFajr_settings', JSON.stringify(appData.settings));
+                localStorage.setItem('noorAlFajr_hajRamadanTransfers', JSON.stringify(appData.hajRamadanTransfers));
+                localStorage.setItem('noorAlFajr_hajRamadanDebits', JSON.stringify(appData.hajRamadanDebits));
+                localStorage.setItem('noorAlFajr_hajRamadanDirectCredits', JSON.stringify(appData.hajRamadanDirectCredits)); // NEW
+                localStorage.setItem('noorAlFajr_clientTransferModels', JSON.stringify(appData.clientTransferModels));
+                return true;
+            } catch (error) {
+                console.error('Error saving data:', error);
+                showToast('خطأ في حفظ البيانات', 'error');
+                return false;
+            }
+        }
+
+        // Toast notification function
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type} show`;
+            toast.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: inherit; margin-left: 10px; cursor: pointer;">×</button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        // Export and Print functions
+        function exportRevenueData() {
+            const csvContent = generateCSV(appData.revenues, 'revenue');
+            downloadCSV(csvContent, 'revenues.csv');
+        }
+
+        function exportExpenseData() {
+            const csvContent = generateCSV(appData.expenses, 'expense');
+            downloadCSV(csvContent, 'expenses.csv');
+        }
+
+        function exportClientData() {
+            const csvContent = generateCSV(appData.clients, 'client');
+            downloadCSV(csvContent, 'clients.csv');
+        }
+
+        function exportHajRamadanData() {
+            const allTransactions = [
+                ...appData.hajRamadanTransfers.map(t => ({...t, transactionType: 'credit', source: 'revenue'})),
+                ...appData.hajRamadanDirectCredits.map(c => ({...c, transactionType: 'credit', source: 'direct-credit'})), // NEW
+                ...appData.hajRamadanDebits.map(d => ({...d, transactionType: 'debit'}))
+            ].sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            const csvContent = generateCSV(allTransactions, 'haj-ramadan');
+            downloadCSV(csvContent, 'haj_ramadan_transactions.csv');
+        }
+
+        function exportAllData() {
+            const allData = {
+                revenues: appData.revenues,
+                expenses: appData.expenses,
+                clients: appData.clients,
+                settings: appData.settings,
+                hajRamadanTransfers: appData.hajRamadanTransfers,
+                hajRamadanDebits: appData.hajRamadanDebits,
+                hajRamadanDirectCredits: appData.hajRamadanDirectCredits, // NEW
+                clientTransferModels: appData.clientTransferModels,
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(allData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `noor_al_fajr_backup_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            
+            showToast('تم تصدير جميع البيانات بنجاح', 'success');
+        }
+
+        function generateCSV(data, type) {
+            if (data.length === 0) return '';
+            
+            let headers = [];
+            let rows = [];
+            
+            switch(type) {
+                case 'revenue':
+                    headers = ['التاريخ', 'النوع', 'المبلغ', 'العملة', 'الوصف'];
+                    rows = data.map(item => [
+                        item.date,
+                        getRevenueTypeLabel(item.type),
+                        item.amount,
+                        item.currency,
+                        item.description || ''
+                    ]);
+                    break;
+                case 'expense':
+                    headers = ['التاريخ', 'النوع', 'المبلغ', 'العملة', 'الوصف'];
+                    rows = data.map(item => [
+                        item.date,
+                        getExpenseTypeLabel(item.type),
+                        item.amount,
+                        item.currency,
+                        item.description || ''
+                    ]);
+                    break;
+                case 'client':
+                    headers = ['الاسم', 'الشخص المسؤول', 'الهاتف', 'البريد الإلكتروني', 'النوع', 'الرصيد'];
+                    rows = data.map(item => [
+                        item.name,
+                        item.contact || '',
+                        item.phone || '',
+                        item.email || '',
+                        item.isIndustrial ? 'صناعي' : 'عادي',
+                        item.balance
+                    ]);
+                    break;
+                case 'haj-ramadan':
+                    headers = ['التاريخ', 'نوع المعاملة', 'المبلغ', 'العملة', 'المصدر', 'الوصف'];
+                    rows = data.map(item => [
+                        item.date,
+                        item.transactionType === 'credit' ? 'إيراد' : 'خصم',
+                        item.amount,
+                        item.currency,
+                        item.source === 'revenue' ? 'من الإيرادات العامة' : 
+                        item.source === 'direct-credit' ? 'إضافة مباشرة' : 
+                        item.source === 'direct-debit' ? 'خصم مباشر' : item.source,
+                        item.description || ''
+                    ]);
+                    break;
+            }
+            
+            const csvContent = [headers, ...rows]
+                .map(row => row.map(field => `"${field}"`).join(','))
+                .join('\n');
+            
+            return csvContent;
+        }
+
+        function downloadCSV(csvContent, filename) {
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', filename);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير البيانات بنجاح', 'success');
+        }
+
+        function printRevenueData() {
+            printData(appData.revenues, 'الإيرادات اليومية', 'revenue');
+        }
+
+        function printExpenseData() {
+            printData(appData.expenses, 'المصروفات اليومية', 'expense');
+        }
+
+        function printClientData() {
+            printData(appData.clients, 'قائمة العملاء', 'client');
+        }
+
+        function printHajRamadanData() {
+            const allTransactions = [
+                ...appData.hajRamadanTransfers.map(t => ({...t, transactionType: 'credit', source: 'revenue'})),
+                ...appData.hajRamadanDirectCredits.map(c => ({...c, transactionType: 'credit', source: 'direct-credit'})), // NEW
+                ...appData.hajRamadanDebits.map(d => ({...d, transactionType: 'debit'}))
+            ].sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            printData(allTransactions, 'معاملات حساب الحاج رمضان', 'haj-ramadan');
+        }
+
+        function printReport() {
+            const reportContent = document.getElementById('report-content').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html dir="rtl">
+                <head>
+                    <title>تقرير - نور الفجر</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; direction: rtl; }
+                        .report-summary { margin-bottom: 30px; }
+                        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+                        .summary-item { border: 1px solid #ccc; padding: 15px; text-align: center; }
+                        .amount { font-size: 24px; font-weight: bold; margin: 10px 0; }
+                        .report-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        .report-table th, .report-table td { border: 1px solid #ccc; padding: 8px; text-align: right; }
+                        .report-table th { background-color: #f5f5f5; }
+                    </style>
+                </head>
+                <body>
+                    ${reportContent}
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function printData(data, title, type) {
+            let tableHTML = '';
+            
+            switch(type) {
+                case 'revenue':
+                    tableHTML = `
+                        <table border="1" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>النوع</th>
+                                    <th>المبلغ</th>
+                                    <th>العملة</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.map(item => `
+                                    <tr>
+                                        <td>${formatDate(item.date)}</td>
+                                        <td>${getRevenueTypeLabel(item.type)}</td>
+                                        <td>${item.amount.toFixed(2)}</td>
+                                        <td>${item.currency}</td>
+                                        <td>${item.description || '-'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+                case 'expense':
+                    tableHTML = `
+                        <table border="1" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>النوع</th>
+                                    <th>المبلغ</th>
+                                    <th>العملة</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.map(item => `
+                                    <tr>
+                                        <td>${formatDate(item.date)}</td>
+                                        <td>${getExpenseTypeLabel(item.type)}</td>
+                                        <td>${item.amount.toFixed(2)}</td>
+                                        <td>${item.currency}</td>
+                                        <td>${item.description || '-'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+                case 'client':
+                    tableHTML = `
+                        <table border="1" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>الشخص المسؤول</th>
+                                    <th>الهاتف</th>
+                                    <th>النوع</th>
+                                    <th>الرصيد</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.map(item => `
+                                    <tr>
+                                        <td>${item.name}</td>
+                                        <td>${item.contact || '-'}</td>
+                                        <td>${item.phone || '-'}</td>
+                                        <td>${item.isIndustrial ? 'صناعي' : 'عادي'}</td>
+                                        <td>${item.balance.toFixed(2)} درهم</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+                case 'haj-ramadan':
+                    tableHTML = `
+                        <table border="1" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>نوع المعاملة</th>
+                                    <th>المبلغ</th>
+                                    <th>العملة</th>
+                                    <th>المصدر</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.map(item => `
+                                    <tr>
+                                        <td>${formatDate(item.date)}</td>
+                                        <td>${item.transactionType === 'credit' ? 'إيراد' : 'خصم'}</td>
+                                        <td>${item.amount.toFixed(2)}</td>
+                                        <td>${item.currency}</td>
+                                        <td>${item.source === 'revenue' ? 'من الإيرادات العامة' : 
+                                             item.source === 'direct-credit' ? 'إضافة مباشرة' : 
+                                             item.source === 'direct-debit' ? 'خصم مباشر' : item.source}</td>
+                                        <td>${item.description || '-'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+            }
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html dir="rtl">
+                <head>
+                    <title>${title} - نور الفجر</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; direction: rtl; }
+                        h1 { text-align: center; color: #333; }
+                        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        th, td { padding: 8px; text-align: right; border: 1px solid #ccc; }
+                        th { background-color: #f5f5f5; font-weight: bold; }
+                    </style>
+                </head>
+                <body>
+                    <h1>${title}</h1>
+                    <p>تاريخ الطباعة: ${new Date().toLocaleDateString('ar-AE')}</p>
+                    ${tableHTML}
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Delete functions
+        function deleteRevenue(id) {
+            if (confirm('هل أنت متأكد من حذف هذا الإيراد؟')) {
+                // Also remove from Haj Ramadan transfers if applicable
+                const revenue = appData.revenues.find(r => r.id === id);
+                if (revenue && revenue.type === 'haj-ramadan-transfer') {
+                    appData.hajRamadanTransfers = appData.hajRamadanTransfers.filter(t => t.id !== id);
+                }
+                
+                appData.revenues = appData.revenues.filter(r => r.id !== id);
+                saveAllData();
+                loadRevenueTable();
+                loadHajRamadanTable();
+                updateDashboard();
+                updateHajRamadanSummary();
+                showToast('تم حذف الإيراد بنجاح', 'success');
+            }
+        }
+
+        function deleteExpense(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المصروف؟')) {
+                // Also remove from Haj Ramadan debits if applicable
+                const expense = appData.expenses.find(e => e.id === id);
+                if (expense && expense.type === 'haj-ramadan-expense') {
+                    appData.hajRamadanDebits = appData.hajRamadanDebits.filter(d => d.id !== id);
+                }
+                
+                appData.expenses = appData.expenses.filter(e => e.id !== id);
+                saveAllData();
+                loadExpenseTable();
+                loadHajRamadanTable();
+                updateDashboard();
+                updateHajRamadanSummary();
+                showToast('تم حذف المصروف بنجاح', 'success');
+            }
+        }
+
+        function deleteClient(id) {
+            if (confirm('هل أنت متأكد من حذف هذا العميل؟')) {
+                appData.clients = appData.clients.filter(c => c.id !== id);
+                saveAllData();
+                loadClientTable();
+                loadClientOptions();
+                showToast('تم حذف العميل بنجاح', 'success');
+            }
+        }
+
+        // UPDATED: Delete Haj Ramadan Transaction with source handling
+        function deleteHajRamadanTransaction(id, transactionType, source) {
+            if (confirm('هل أنت متأكد من حذف هذه المعاملة؟')) {
+                if (transactionType === 'credit') {
+                    if (source === 'revenue') {
+                        appData.hajRamadanTransfers = appData.hajRamadanTransfers.filter(t => t.id !== id);
+                    } else if (source === 'direct-credit') {
+                        appData.hajRamadanDirectCredits = appData.hajRamadanDirectCredits.filter(c => c.id !== id);
+                    }
+                } else {
+                    appData.hajRamadanDebits = appData.hajRamadanDebits.filter(d => d.id !== id);
+                }
+                
+                saveAllData();
+                loadHajRamadanTable();
+                updateHajRamadanSummary();
+                updateDashboard();
+                showToast('تم حذف المعاملة بنجاح', 'success');
+            }
+        }
+
+        // Settings functions
+        function clearAllData() {
+            if (confirm('هل أنت متأكد من حذف جميع البيانات؟ هذا الإجراء لا يمكن التراجع عنه.')) {
+                if (confirm('تأكيد نهائي: سيتم حذف جميع البيانات نهائياً!')) {
+                    appData = {
+                        revenues: [],
+                        expenses: [],
+                        clients: [],
+                        settings: {},
+                        hajRamadanTransfers: [],
+                        hajRamadanDebits: [],
+                        hajRamadanDirectCredits: [], // NEW
+                        clientTransferModels: []
+                    };
+                    saveAllData();
+                    initializeApp();
+                    updateDashboard();
+                    updateHajRamadanSummary();
+                    showToast('تم حذف جميع البيانات', 'warning');
+                }
+            }
+        }
+
+        function backupData() {
+            exportAllData();
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        try {
+                            const importedData = JSON.parse(e.target.result);
+                            if (confirm('هل تريد استبدال البيانات الحالية بالبيانات المستوردة؟')) {
+                                appData = {
+                                    revenues: importedData.revenues || [],
+                                    expenses: importedData.expenses || [],
+                                    clients: importedData.clients || [],
+                                    settings: importedData.settings || {},
+                                    hajRamadanTransfers: importedData.hajRamadanTransfers || [],
+                                    hajRamadanDebits: importedData.hajRamadanDebits || [],
+                                    hajRamadanDirectCredits: importedData.hajRamadanDirectCredits || [], // NEW
+                                    clientTransferModels: importedData.clientTransferModels || []
+                                };
+                                saveAllData();
+                                initializeApp();
+                                updateDashboard();
+                                updateHajRamadanSummary();
+                                showToast('تم استيراد البيانات بنجاح', 'success');
+                            }
+                        } catch (error) {
+                            showToast('خطأ في قراءة الملف', 'error');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+        // Placeholder functions for edit operations
+        function editRevenue(id) {
+            showToast('ميزة التعديل قيد التطوير', 'info');
+        }
+
+        function editExpense(id) {
+            showToast('ميزة التعديل قيد التطوير', 'info');
+        }
+
+        function editClient(id) {
+            showToast('ميزة التعديل قيد التطوير', 'info');
+        }
+
+        function viewClientDetails(id) {
+            const client = appData.clients.find(c => c.id === id);
+            if (client) {
+                alert(`تفاصيل العميل:\nالاسم: ${client.name}\nالهاتف: ${client.phone || 'غير محدد'}\nالنوع: ${client.isIndustrial ? 'صناعي' : 'عادي'}\nالرصيد: ${client.balance.toFixed(2)} درهم`);
+            }
+        }
+
+        function viewTransaction(type, id) {
+            let transaction;
+            let typeLabel;
+            
+            switch(type) {
+                case 'revenue':
+                    transaction = appData.revenues.find(r => r.id === id);
+                    typeLabel = getRevenueTypeLabel(transaction.type);
+                    break;
+                case 'expense':
+                    transaction = appData.expenses.find(e => e.id === id);
+                    typeLabel = getExpenseTypeLabel(transaction.type);
+                    break;
+                case 'haj-ramadan-credit': // NEW
+                    transaction = appData.hajRamadanDirectCredits.find(c => c.id === id);
+                    typeLabel = 'إضافة رصيد مباشر';
+                    break;
+                case 'haj-ramadan-debit':
+                    transaction = appData.hajRamadanDebits.find(d => d.id === id);
+                    typeLabel = getHajRamadanDebitTypeLabel(transaction.debitType);
+                    break;
+            }
+            
+            if (transaction) {
+                alert(`تفاصيل المعاملة:\nالنوع: ${typeLabel}\nالتاريخ: ${formatDate(transaction.date)}\nالمبلغ: ${transaction.amount.toFixed(2)} ${transaction.currency}\nالوصف: ${transaction.description || 'لا يوجد'}`);
+            }
+        }
+
+        // UPDATED: View Haj Ramadan Transaction with source handling
+        function viewHajRamadanTransaction(id, transactionType, source) {
+            let transaction;
+            
+            if (transactionType === 'credit') {
+                if (source === 'revenue') {
+                    transaction = appData.hajRamadanTransfers.find(t => t.id === id);
+                } else if (source === 'direct-credit') {
+                    transaction = appData.hajRamadanDirectCredits.find(c => c.id === id);
+                }
+            } else {
+                transaction = appData.hajRamadanDebits.find(d => d.id === id);
+            }
+            
+            if (transaction) {
+                let typeLabel = '';
+                if (transactionType === 'credit') {
+                    typeLabel = source === 'revenue' ? 'تحويل من الإيرادات العامة' : 'إضافة رصيد مباشر';
+                } else {
+                    typeLabel = getHajRamadanDebitTypeLabel(transaction.debitType || transaction.type);
+                }
+                
+                let sourceLabel = '';
+                if (source === 'revenue') {
+                    sourceLabel = 'من الإيرادات العامة';
+                } else if (source === 'direct-credit') {
+                    sourceLabel = 'إضافة مباشرة';
+                } else if (source === 'direct-debit') {
+                    sourceLabel = 'خصم مباشر';
+                }
+                
+                alert(`تفاصيل معاملة الحاج رمضان:\nالنوع: ${typeLabel}\nالمصدر: ${sourceLabel}\nالتاريخ: ${formatDate(transaction.date)}\nالمبلغ: ${transaction.amount.toFixed(2)} ${transaction.currency}\nالوصف: ${transaction.description || 'لا يوجد'}`);
+            }
+        }
+
+        // Undo/Redo functionality (placeholder)
+        function undoLastAction() {
+            showToast('ميزة التراجع قيد التطوير', 'info');
+        }
+
+        function redoLastAction() {
+            showToast('ميزة الإعادة قيد التطوير', 'info');
+        }
+
+        // Export report functions
+        function exportReportData() {
+            showToast('ميزة تصدير PDF قيد التطوير', 'info');
+        }
+
+        function exportReportExcel() {
+            showToast('ميزة تصدير Excel قيد التطوير', 'info');
+        }
+    </script>
+</body>
+</html>
+
